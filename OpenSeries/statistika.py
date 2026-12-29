@@ -27,6 +27,13 @@ def entropy(
     # jika nilai di dalam list itu tidak int
     if not all(isinstance(cek_nilai, int) for cek_nilai in label):
         return error.ErrorTipeData(["int"])
+    # base logaritma harus positif dan tidak sama dengan 1
+    # (base=None memakai logaritma natural)
+    if base is not None:
+        if isinstance(base, bool) or not isinstance(base, (int, float)):
+            return error.ErrorTipeData(["int"])
+        if base <= 0 or base == 1:
+            return error.Error("base harus lebih besar dari 0 dan tidak sama dengan 1")
     _, count = np.unique(label, return_counts=True)
     probabilitas = count / len(label)
     probabilitas[probabilitas == 0] = 1

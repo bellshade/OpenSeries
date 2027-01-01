@@ -395,7 +395,7 @@ def hitung_jumlah_deret(
         error.ErrorTipeData: error jika tipe data salah
     """
     # mengecek apakah variable n, a dan b bertipe data integer atau float
-    if all(isinstance(data, (float, int)) for data in [n, a, b]):
+    if not all(isinstance(data, (float, int)) for data in [n, a, b]):
         return error.ErrorTipeData(["float", "int"])
     else:
         return 0.5 * n * (2 * a + (n - 1) * b)

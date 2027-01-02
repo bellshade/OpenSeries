@@ -20,6 +20,7 @@ from OpenSeries.matematika import (
     faktor_prima,
     fpb,
     gradian_ke_radian,
+    hitung_jumlah_deret,
     integral,
     keliling_lingkaran,
     kombinasi,
@@ -221,6 +222,21 @@ class TestIntegralDanTurunan(unittest.TestCase):
 
     def test_turunan_tipe_data_salah(self):
         self.assertIsInstance(turunan(lambda x: x**2, "3"), ErrorTipeData)
+
+
+class TestHitungJumlahDeret(unittest.TestCase):
+    """Jumlah deret aritmatika S_n = n/2 * (2a + (n - 1)b)."""
+
+    def test_hitung_jumlah_deret(self):
+        # deret: 1, 3, 5, 7, 9 -> jumlah 25
+        self.assertEqual(hitung_jumlah_deret(5, 1, 2), 25.0)
+        self.assertEqual(hitung_jumlah_deret(4, 1.5, 0.5), 9.0)
+        self.assertEqual(hitung_jumlah_deret(0, 1, 2), 0.0)
+
+    def test_tipe_data_salah(self):
+        self.assertIsInstance(hitung_jumlah_deret("5", 1, 2), ErrorTipeData)
+        self.assertIsInstance(hitung_jumlah_deret(5, "1", 2), ErrorTipeData)
+        self.assertIsInstance(hitung_jumlah_deret(5, 1, "2"), ErrorTipeData)
 
 
 if __name__ == "__main__":
